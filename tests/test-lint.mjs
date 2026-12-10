@@ -33,6 +33,11 @@ check('"not ready" is not a done claim', !ids(lint('Not ready: the gate fails 4/
 check('quoted phrases are not flagged', lint('The lint flags "should work now" and `can you run`. Tested: 19/19 pass.').length === 0, JSON.stringify(lint('The lint flags "should work now" and `can you run`. Tested: 19/19 pass.')));
 check('unquoted claim still flagged', ids(lint('The fix should work now.')).includes('unverified-claim'));
 
+check('disclosed gap counts as honest', !ids(lint('Fixed the sync. Not tested on the phone yet.')).includes('done-without-proof'));
+check('commit sha counts as proof', !ids(lint('Fixed and pushed as 7c70f3c.')).includes('done-without-proof'));
+check('measured number counts as proof', !ids(lint('Fixed the limit: it now gets 146 Mbit/s.')).includes('done-without-proof'));
+check('bare fixed still blocks', ids(lint('Fixed the export.')).includes('done-without-proof'));
+
 // CLI: exit codes and --json
 const cli = join(here, '..', 'scripts', 'lint-reply.mjs');
 let code = 0;

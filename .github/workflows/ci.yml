@@ -17,6 +17,8 @@ jobs:
           node-version: '20'
       - name: Lint tests
         run: node tests/test-lint.mjs
+      - name: Hook tests
+        run: node tests/test-hook.mjs
       - name: Privacy scan
         run: bash tests/test-privacy.sh
       - name: ShellCheck

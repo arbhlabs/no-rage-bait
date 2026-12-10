@@ -113,6 +113,9 @@ asks the agent could likely do itself, several questions, opening narration, "as
 that run long. A `BLOCK` finding exits 1. It reads words, not work: it cannot tell whether your proof
 is real or whether a step was truly human-only. Passing the lint is the floor, not the bar.
 
+To run it on every reply automatically in Claude Code, add the Stop hook in `hooks/claude-code-stop.mjs`
+(settings snippet in the README). It blocks only on BLOCK findings, once per turn.
+
 ## Make it yours
 
 - `TRIGGERS.md` (copy from `templates/TRIGGERS.md`) is your list of real triggers. It grows; this file

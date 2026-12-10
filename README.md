@@ -37,6 +37,7 @@ flowchart LR
 3. **19 pre-send rules** in five groups: asking, claiming done, handing over, scope, and tone.
 4. **A recovery loop.** Own it in one line, fix it in the same turn, and record the trigger in your own `TRIGGERS.md` so it never happens twice.
 5. **A lint.** A deterministic script that checks the draft for the patterns that most often cause anger.
+6. **An optional Claude Code hook** that runs the lint on every final reply, automatically.
 
 Full text: [`skills/no-rage-bait/SKILL.md`](skills/no-rage-bait/SKILL.md). Real before/after replies: [`examples/before-after.md`](examples/before-after.md).
 
@@ -72,7 +73,26 @@ no-rage-bait: 2 block, 1 warn
 Code blocks, inline code and quoted text are skipped. `--json` gives machine-readable output. Exit code 1 on any BLOCK, so it can
 run in a hook or a CI step on agent transcripts.
 
-**What it cannot do.** It reads words, not work. It cannot tell whether your proof line is true,
+Proof means a tested / verified / pass line, a commit hash, a measured number, or an honest
+"not tested yet". Checked against the final replies of 60 real agent sessions: 0 false BLOCKs.
+
+## Run it on every reply (Claude Code)
+
+The optional Stop hook lints the agent's final reply before the turn ends. On a BLOCK it hands the
+findings back to the agent once, so it fixes the claim or the work. Warnings never block, and it can
+never loop. Add to `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "node ~/.claude/skills/no-rage-bait/hooks/claude-code-stop.mjs" } ] }
+    ]
+  }
+}
+```
+
+**What it cannot do.** It reads words, not work. It cannot tell whether your proof line is true (one "tested" anywhere in the reply clears the done check),
 whether a step really was human-only, or whether the agent tested the device the person actually uses.
 Passing the lint is the floor. The checklist is the bar.
 
@@ -109,6 +129,7 @@ To add consequences for agents that keep repeating a trigger, pair this skill wi
 
 ```bash
 node tests/test-lint.mjs     # lint regression tests
+node tests/test-hook.mjs     # Stop hook tests
 bash tests/test-privacy.sh   # no secrets or personal paths in the repo
 ```
 

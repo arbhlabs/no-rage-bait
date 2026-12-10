@@ -4,7 +4,9 @@
 // Usage: node lint-reply.mjs [--json] [--max-words N] [file]   (reads stdin when no file is given)
 import { readFileSync } from 'node:fs';
 
-const PROOF = /\b(tested|verified|ran |run:|exit(ed)? (code )?0|pass(ed)? \d+\/\d+|\d+\/\d+ pass|screenshot|screen grab|log:|proof:|checked on|confirmed on|played|reproduced|output:)/i;
+const PROOF = /\b(tested|verified|ran |run:|exit(ed)? (code )?0|pass(ed|es)?\b|\d+\/\d+|screenshot|screen grab|log:|proof:|checked on|confirmed|played|reproduced|output:|showed|measured|committed( as)? [0-9a-f]{7,}|[0-9a-f]{7,40}\b|\d+(\.\d+)? ?(ms|s|fps|%|mbit\/s|mb\/s|gb|mb|kb))/i;
+// Naming what is NOT proven is the honest alternative to proof.
+const DISCLOSED = /\b(not (yet )?(tested|verified|confirmed|seen|measured|checked)|haven'?t (yet )?(tested|verified|confirmed|seen|measured|checked|re-checked)|couldn'?t (confirm|verify|test)|unverified|untested|still needs?)\b/i;
 const HUMAN_ONLY = /\b(passkey|one-time code|2fa|otp|payment|pay |sign the|legal|physical(ly)?|plug|unplug|only you can|human-only)\b/i;
 
 export const RULES = [
@@ -67,7 +69,7 @@ export function lint(text, { maxWords = 250 } = {}) {
   }
 
   const doneHit = prose.find(p => DONE.test(p.line) && !/\bnot (yet )?(done|ready|fixed)\b/i.test(p.line));
-  if (doneHit && !PROOF.test(text)) {
+  if (doneHit && !PROOF.test(text) && !DISCLOSED.test(text)) {
     add({ id: 'done-without-proof', level: 'BLOCK' }, doneHit.n, doneHit.line, 'Say what you tested, on which device or path, or do not claim it is done.');
   }
 
