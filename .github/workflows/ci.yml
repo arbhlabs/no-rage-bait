@@ -1,0 +1,23 @@
+name: no-rage-bait CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Lint tests
+        run: node tests/test-lint.mjs
+      - name: Privacy scan
+        run: bash tests/test-privacy.sh
+      - name: ShellCheck
+        run: shellcheck install.sh tests/test-privacy.sh
