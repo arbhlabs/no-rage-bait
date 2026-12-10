@@ -40,6 +40,7 @@ Frustration is data. Map it to the miss and fix the miss, not the mood.
 | Caps, "come on", "bro", swearing | A standing rule was ignored or they were made to do your work | One line owning it, fix it, record the trigger, keep going |
 | Long silence, then "is it running?" | Work ran with no visible progress | Show live progress before starting anything long |
 | "Why are you asking me this?" | You asked for a login, file or check you could have found | Check connections, saved credentials and notes before asking |
+| They answer your question with a different ask | They passed over your question | Do the new ask; do not ask the old question again unless the work it was about changed |
 | They stop mentioning a topic | It works | Do not touch it |
 
 ## Pre-send checklist
